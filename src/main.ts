@@ -1,6 +1,7 @@
 import { createApp } from 'vue'
 import { createRouter, createWebHistory, RouterView } from 'vue-router'
 import App from './App.vue'
+import { tradeQuoteCalcPolicies } from './data/tradeQuoteCalcPolicy'
 import './styles.css'
 
 const router = createRouter({
@@ -22,6 +23,18 @@ router.addRoute({
   ],
   sensitive: true,
   component: () => import('./HomePowerCostPolicy.vue'),
+})
+
+router.addRoute({
+  path: '/tradeQuoteCalc/:locale?',
+  alias: [
+    '/tradeQuoteCalc.html/:locale?',
+    '/app_privacy/tradeQuoteCalc.html/:locale?',
+    '/app_privacy/tradeQuoteCalc/:locale?',
+  ],
+  sensitive: true,
+  component: () => import('./HomePowerCostPolicy.vue'),
+  props: { appSlug: 'tradeQuoteCalc', policies: tradeQuoteCalcPolicies },
 })
 
 createApp(RouterView).use(router).mount('#app')

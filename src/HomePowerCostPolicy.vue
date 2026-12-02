@@ -1,19 +1,23 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, watch } from 'vue'
 import { useRoute } from 'vue-router'
-import { homePowerCostPolicies } from './data/homePowerCostPolicy'
+import { homePowerCostPolicies, type Policy } from './data/homePowerCostPolicy'
 
 const route = useRoute()
-const languages = Object.keys(homePowerCostPolicies)
+const props = withDefaults(defineProps<{ appSlug?: string; policies?: Record<string, Policy> }>(), {
+  appSlug: 'homePowerCost',
+  policies: () => homePowerCostPolicies,
+})
+const languages = computed(() => Object.keys(props.policies))
 const simplifiedChinese = ['zh-hans', 'zh-cn', 'zh-sg']
 
 const locale = computed(() => {
   const requested = typeof route.params.locale === 'string' ? route.params.locale.toLowerCase() : ''
   const canonical = simplifiedChinese.includes(requested) ? 'zh' : requested
-  return languages.find((language) => language === canonical) ?? 'en'
+  return languages.value.find((language) => language === canonical) ?? 'en'
 })
 
-const policy = computed(() => homePowerCostPolicies[locale.value])
+const policy = computed(() => props.policies[locale.value])
 const originalLang = document.documentElement.lang
 watch(policy, ({ lang }) => { document.documentElement.lang = lang }, { immediate: true })
 onBeforeUnmount(() => { document.documentElement.lang = originalLang })
@@ -26,8 +30,8 @@ onBeforeUnmount(() => { document.documentElement.lang = originalLang })
         <a
           v-for="language in languages"
           :key="language"
-          :href="`/homePowerCost/${language}`"
-          :hreflang="homePowerCostPolicies[language].lang"
+          :href="`/${props.appSlug}/${language}`"
+          :hreflang="props.policies[language].lang"
           :class="{ active: language === locale }"
           :aria-current="language === locale ? 'page' : undefined"
         >{{ policy.languageNames[language] }}</a>

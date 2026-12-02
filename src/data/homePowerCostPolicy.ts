@@ -1,4 +1,4 @@
-type Policy = {
+export type Policy = {
   lang: string
   title: string
   scope: string
