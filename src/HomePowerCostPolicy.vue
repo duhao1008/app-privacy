@@ -1,0 +1,46 @@
+<script setup lang="ts">
+import { computed, onBeforeUnmount, watch } from 'vue'
+import { useRoute } from 'vue-router'
+import { homePowerCostPolicies } from './data/homePowerCostPolicy'
+
+const route = useRoute()
+const languages = Object.keys(homePowerCostPolicies)
+const simplifiedChinese = ['zh-hans', 'zh-cn', 'zh-sg']
+
+const locale = computed(() => {
+  const requested = typeof route.params.locale === 'string' ? route.params.locale.toLowerCase() : ''
+  const canonical = simplifiedChinese.includes(requested) ? 'zh' : requested
+  return languages.find((language) => language === canonical) ?? 'en'
+})
+
+const policy = computed(() => homePowerCostPolicies[locale.value])
+const originalLang = document.documentElement.lang
+watch(policy, ({ lang }) => { document.documentElement.lang = lang }, { immediate: true })
+onBeforeUnmount(() => { document.documentElement.lang = originalLang })
+</script>
+
+<template>
+  <main class="shell">
+    <article class="panel" :lang="policy.lang">
+      <nav class="lang-nav" :aria-label="policy.navigationLabel">
+        <a
+          v-for="language in languages"
+          :key="language"
+          :href="`/homePowerCost/${language}`"
+          :hreflang="homePowerCostPolicies[language].lang"
+          :class="{ active: language === locale }"
+          :aria-current="language === locale ? 'page' : undefined"
+        >{{ policy.languageNames[language] }}</a>
+      </nav>
+
+      <h1>{{ policy.title }}</h1>
+      <p>{{ policy.scope }}</p>
+
+      <template v-for="section in policy.sections" :key="section.heading">
+        <h2>{{ section.heading }}</h2>
+        <p v-for="paragraph in section.paragraphs" :key="paragraph">{{ paragraph }}</p>
+      </template>
+      <p><a href="mailto:yxcit0806@126.com">yxcit0806@126.com</a> · <a href="https://yxcit.cn">{{ policy.websiteLabel }}</a></p>
+    </article>
+  </main>
+</template>
