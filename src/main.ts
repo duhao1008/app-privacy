@@ -3,6 +3,7 @@ import { createRouter, createWebHistory, RouterView } from 'vue-router'
 import App from './App.vue'
 import { compute24Policies } from './data/compute24Policy'
 import { containerLoadCalcPolicies } from './data/containerLoadCalcPolicy'
+import { containerLoadPlannerPolicies } from './data/containerLoadPlannerPolicy'
 import { danceFormationPlannerPolicies } from './data/danceFormationPlannerPolicy'
 import { palletStackCalcPolicies } from './data/palletStackCalcPolicy'
 import { tradeQuoteCalcPolicies } from './data/tradeQuoteCalcPolicy'
@@ -125,6 +126,26 @@ router.addRoute({
   props: {
     appSlug: 'containerLoadCalc',
     policies: containerLoadCalcPolicies,
+    contactEmail: 'duhao1008@126.com',
+  },
+})
+
+router.addRoute({
+  path: '/containerLoadPlanner/:locale?',
+  alias: [
+    '/containerLoadPlanner.html/:locale?',
+    '/containerLoadPlanner.html/:locale?/index.html',
+    '/containerLoadPlanner/:locale?/index.html',
+    '/app_privacy/containerLoadPlanner.html/:locale?',
+    '/app_privacy/containerLoadPlanner.html/:locale?/index.html',
+    '/app_privacy/containerLoadPlanner/:locale?',
+    '/app_privacy/containerLoadPlanner/:locale?/index.html',
+  ],
+  sensitive: true,
+  component: () => import('./HomePowerCostPolicy.vue'),
+  props: {
+    appSlug: 'containerLoadPlanner',
+    policies: containerLoadPlannerPolicies,
     contactEmail: 'duhao1008@126.com',
   },
 })
