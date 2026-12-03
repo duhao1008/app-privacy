@@ -1,6 +1,7 @@
 import { createApp } from 'vue'
 import { createRouter, createWebHistory, RouterView } from 'vue-router'
 import App from './App.vue'
+import { compute24Policies } from './data/compute24Policy'
 import { danceFormationPlannerPolicies } from './data/danceFormationPlannerPolicy'
 import { tradeQuoteCalcPolicies } from './data/tradeQuoteCalcPolicy'
 import { wifiMgrToolPolicies } from './data/wifiMgrToolPolicy'
@@ -66,6 +67,25 @@ router.addRoute({
   sensitive: true,
   component: () => import('./HomePowerCostPolicy.vue'),
   props: { appSlug: 'wifiMgrTool', policies: wifiMgrToolPolicies },
+})
+
+router.addRoute({
+  path: '/compute24/:locale?',
+  alias: [
+    '/compute24.html/:locale?',
+    '/compute24.html/:locale?/index.html',
+    '/compute24/:locale?/index.html',
+    '/app_privacy/compute24.html/:locale?',
+    '/app_privacy/compute24.html/:locale?/index.html',
+    '/app_privacy/compute24/:locale?',
+    '/app_privacy/compute24/:locale?/index.html',
+  ],
+  component: () => import('./HomePowerCostPolicy.vue'),
+  props: {
+    appSlug: 'compute24',
+    policies: compute24Policies,
+    contactEmail: 'duhao1008@126.com',
+  },
 })
 
 createApp(RouterView).use(router).mount('#app')
