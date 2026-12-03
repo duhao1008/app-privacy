@@ -4,7 +4,7 @@ export const palletStackCalcPolicies: Record<string, Policy> = {
   zh: {
     lang: 'zh-Hans',
     title: '托盘码垛装箱计算器 隐私政策',
-    scope: '更新日期为 2026 年 12 月 4 日。本政策说明托盘码垛装箱计算器 1.1 如何处理本机计算数据和应用内反馈信息。',
+    scope: '更新日期为 2026 年 12 月 4 日。本政策说明托盘码垛装箱计算器 1.1 和 2.0 如何处理本机计算数据和应用内反馈信息。',
     navigationLabel: '隐私政策语言',
     languageNames: { zh: '简体中文', en: 'English' },
     websiteLabel: '云小创官网',
@@ -36,7 +36,7 @@ export const palletStackCalcPolicies: Record<string, Policy> = {
   en: {
     lang: 'en',
     title: 'Pallet Stack Calculator Privacy Policy',
-    scope: 'Last updated December 4, 2026. This policy explains how Pallet Stack Calculator version 1.1 handles on-device calculation data and in-app feedback.',
+    scope: 'Last updated December 4, 2026. This policy explains how Pallet Stack Calculator versions 1.1 and 2.0 handle on-device calculation data and in-app feedback.',
     navigationLabel: 'Privacy policy language',
     languageNames: { zh: '简体中文', en: 'English' },
     websiteLabel: 'Company website',
