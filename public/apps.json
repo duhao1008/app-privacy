@@ -14405,6 +14405,17 @@
 				"es":"Bjd Doll Wardrobe"
 			},
 			"slug":"bjdDollWardrobe"
+		},
+		{
+			"lastUpdated":"2026-12-03",
+			"appName":{
+				"zh":"WiFi密码备忘录",
+				"en":"WiFi Password Memo",
+				"ja":"WiFiパスワードメモ",
+				"ko":"WiFi 비밀번호 메모"
+			},
+			"slug":"wifiMgrTool",
+			"contactEmail":"yxcit0806@126.com"
 		}
 	]
 }

@@ -3,6 +3,7 @@ import { createRouter, createWebHistory, RouterView } from 'vue-router'
 import App from './App.vue'
 import { danceFormationPlannerPolicies } from './data/danceFormationPlannerPolicy'
 import { tradeQuoteCalcPolicies } from './data/tradeQuoteCalcPolicy'
+import { wifiMgrToolPolicies } from './data/wifiMgrToolPolicy'
 import './styles.css'
 
 const router = createRouter({
@@ -52,6 +53,19 @@ router.addRoute({
     policies: danceFormationPlannerPolicies,
     contactEmail: 'duhao1008@126.com',
   },
+})
+
+router.addRoute({
+  path: '/wifiMgrTool/:locale?',
+  alias: [
+    '/wifiMgrTool.html/:locale?',
+    '/app_privacy/wifiMgrTool.html/:locale?',
+    '/app_privacy/wifiMgrTool/:locale?',
+    '/app_privacy/wifiMgrTool/:locale?/index.html',
+  ],
+  sensitive: true,
+  component: () => import('./HomePowerCostPolicy.vue'),
+  props: { appSlug: 'wifiMgrTool', policies: wifiMgrToolPolicies },
 })
 
 createApp(RouterView).use(router).mount('#app')
