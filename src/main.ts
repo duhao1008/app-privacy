@@ -2,6 +2,7 @@ import { createApp } from 'vue'
 import { createRouter, createWebHistory, RouterView } from 'vue-router'
 import App from './App.vue'
 import { compute24Policies } from './data/compute24Policy'
+import { containerLoadCalcPolicies } from './data/containerLoadCalcPolicy'
 import { danceFormationPlannerPolicies } from './data/danceFormationPlannerPolicy'
 import { palletStackCalcPolicies } from './data/palletStackCalcPolicy'
 import { tradeQuoteCalcPolicies } from './data/tradeQuoteCalcPolicy'
@@ -104,6 +105,26 @@ router.addRoute({
   props: {
     appSlug: 'palletStackCalc',
     policies: palletStackCalcPolicies,
+    contactEmail: 'duhao1008@126.com',
+  },
+})
+
+router.addRoute({
+  path: '/containerLoadCalc/:locale?',
+  alias: [
+    '/containerLoadCalc.html/:locale?',
+    '/containerLoadCalc.html/:locale?/index.html',
+    '/containerLoadCalc/:locale?/index.html',
+    '/app_privacy/containerLoadCalc.html/:locale?',
+    '/app_privacy/containerLoadCalc.html/:locale?/index.html',
+    '/app_privacy/containerLoadCalc/:locale?',
+    '/app_privacy/containerLoadCalc/:locale?/index.html',
+  ],
+  sensitive: true,
+  component: () => import('./HomePowerCostPolicy.vue'),
+  props: {
+    appSlug: 'containerLoadCalc',
+    policies: containerLoadCalcPolicies,
     contactEmail: 'duhao1008@126.com',
   },
 })
