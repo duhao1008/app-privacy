@@ -4,7 +4,7 @@ export const containerLoadPlannerPolicies: Record<string, Policy> = {
   zh: {
     lang: 'zh-Hans',
     title: '装柜助手 隐私政策',
-    scope: '更新日期为 2026 年 12 月 4 日。本政策说明装柜助手 1.1 如何处理装柜方案及应用内反馈。',
+    scope: '更新日期为 2026 年 12 月 4 日。本政策说明装柜助手 1.1 和 2.0 如何处理装柜方案及应用内反馈。',
     navigationLabel: '隐私政策语言',
     languageNames: { zh: '简体中文', en: 'English' },
     websiteLabel: '云小创官网',
@@ -13,6 +13,7 @@ export const containerLoadPlannerPolicies: Record<string, Policy> = {
         heading: '本机计算、保存与分享',
         paragraphs: [
           '多货品清单、装柜计算和保存的方案在设备上处理。通过离线导出功能，您可使用系统分享将 TXT 交给您选定的目的地。应用内反馈请求不会自动附带多货品清单、方案、计算结果或导出文件。',
+          '在 2.0 中，您可以通过系统文件选择器选取 CSV 文件。应用在设备上读取和处理文件，将您确认导入的货品添加到本机订单。应用不会在反馈请求中发送选取的 CSV 文件、订单数据或导出的 TXT 文件。',
         ],
       },
       {
@@ -36,7 +37,7 @@ export const containerLoadPlannerPolicies: Record<string, Policy> = {
   en: {
     lang: 'en',
     title: 'Container Load Planner Privacy Policy',
-    scope: 'Last updated December 4, 2026. This policy explains how Container Load Planner version 1.1 handles saved loading plans and in-app feedback.',
+    scope: 'Last updated December 4, 2026. This policy explains how Container Load Planner versions 1.1 and 2.0 handle saved loading plans and in-app feedback.',
     navigationLabel: 'Privacy policy language',
     languageNames: { zh: '简体中文', en: 'English' },
     websiteLabel: 'Company website',
@@ -45,6 +46,7 @@ export const containerLoadPlannerPolicies: Record<string, Policy> = {
         heading: 'On-device calculations, saved plans, and sharing',
         paragraphs: [
           'The app processes item lists, loading calculations, and saved plans on your device. You can use the offline export feature to send a TXT file through the system share sheet to a destination you choose. Feedback requests do not automatically include item lists, saved plans, calculation results, or exported files.',
+          'In version 2.0, you can select a CSV file using the system file picker. The app reads and processes the file on your device and adds the items you confirm to your local order. The app does not send the selected CSV file, order data, or the exported TXT file as part of a feedback request.',
         ],
       },
       {
