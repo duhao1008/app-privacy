@@ -4,7 +4,7 @@ export const containerLoadPlannerPolicies: Record<string, Policy> = {
   zh: {
     lang: 'zh-Hans',
     title: '装柜助手 隐私政策',
-    scope: '更新日期为 2026 年 12 月 4 日。本政策说明装柜助手如何处理装柜方案及应用内反馈。',
+    scope: '更新日期为 2026 年 12 月 4 日。本政策说明装柜助手 1.1 如何处理装柜方案及应用内反馈。',
     navigationLabel: '隐私政策语言',
     languageNames: { zh: '简体中文', en: 'English' },
     websiteLabel: '云小创官网',
@@ -36,7 +36,7 @@ export const containerLoadPlannerPolicies: Record<string, Policy> = {
   en: {
     lang: 'en',
     title: 'Container Load Planner Privacy Policy',
-    scope: 'Last updated December 4, 2026. This policy explains how Container Load Planner handles saved loading plans and in-app feedback.',
+    scope: 'Last updated December 4, 2026. This policy explains how Container Load Planner version 1.1 handles saved loading plans and in-app feedback.',
     navigationLabel: 'Privacy policy language',
     languageNames: { zh: '简体中文', en: 'English' },
     websiteLabel: 'Company website',

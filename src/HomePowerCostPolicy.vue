@@ -8,6 +8,7 @@ const props = withDefaults(defineProps<{
   appSlug?: string
   policies?: Record<string, Policy>
   contactEmail?: string
+  simplifiedChineseLocalePattern?: RegExp
 }>(), {
   appSlug: 'homePowerCost',
   policies: () => homePowerCostPolicies,
@@ -18,7 +19,8 @@ const simplifiedChinese = ['zh-hans', 'zh-cn', 'zh-sg']
 
 const locale = computed(() => {
   const requested = typeof route.params.locale === 'string' ? route.params.locale.toLowerCase() : ''
-  const canonical = simplifiedChinese.includes(requested) ? 'zh' : requested
+  const isSimplifiedChinese = props.simplifiedChineseLocalePattern?.test(requested) ?? simplifiedChinese.includes(requested)
+  const canonical = isSimplifiedChinese ? 'zh' : requested
   return languages.value.find((language) => language === canonical) ?? 'en'
 })
 
