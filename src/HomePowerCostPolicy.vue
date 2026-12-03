@@ -4,9 +4,14 @@ import { useRoute } from 'vue-router'
 import { homePowerCostPolicies, type Policy } from './data/homePowerCostPolicy'
 
 const route = useRoute()
-const props = withDefaults(defineProps<{ appSlug?: string; policies?: Record<string, Policy> }>(), {
+const props = withDefaults(defineProps<{
+  appSlug?: string
+  policies?: Record<string, Policy>
+  contactEmail?: string
+}>(), {
   appSlug: 'homePowerCost',
   policies: () => homePowerCostPolicies,
+  contactEmail: 'yxcit0806@126.com',
 })
 const languages = computed(() => Object.keys(props.policies))
 const simplifiedChinese = ['zh-hans', 'zh-cn', 'zh-sg']
@@ -44,7 +49,7 @@ onBeforeUnmount(() => { document.documentElement.lang = originalLang })
         <h2>{{ section.heading }}</h2>
         <p v-for="paragraph in section.paragraphs" :key="paragraph">{{ paragraph }}</p>
       </template>
-      <p><a href="mailto:yxcit0806@126.com">yxcit0806@126.com</a> · <a href="https://yxcit.cn">{{ policy.websiteLabel }}</a></p>
+      <p><a :href="`mailto:${props.contactEmail}`">{{ props.contactEmail }}</a> · <a href="https://yxcit.cn">{{ policy.websiteLabel }}</a></p>
     </article>
   </main>
 </template>

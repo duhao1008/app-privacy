@@ -1,6 +1,7 @@
 import { createApp } from 'vue'
 import { createRouter, createWebHistory, RouterView } from 'vue-router'
 import App from './App.vue'
+import { danceFormationPlannerPolicies } from './data/danceFormationPlannerPolicy'
 import { tradeQuoteCalcPolicies } from './data/tradeQuoteCalcPolicy'
 import './styles.css'
 
@@ -35,6 +36,22 @@ router.addRoute({
   sensitive: true,
   component: () => import('./HomePowerCostPolicy.vue'),
   props: { appSlug: 'tradeQuoteCalc', policies: tradeQuoteCalcPolicies },
+})
+
+router.addRoute({
+  path: '/danceFormationPlanner/:locale?',
+  alias: [
+    '/danceFormationPlanner.html/:locale?',
+    '/app_privacy/danceFormationPlanner.html/:locale?',
+    '/app_privacy/danceFormationPlanner/:locale?',
+  ],
+  sensitive: true,
+  component: () => import('./HomePowerCostPolicy.vue'),
+  props: {
+    appSlug: 'danceFormationPlanner',
+    policies: danceFormationPlannerPolicies,
+    contactEmail: 'duhao1008@126.com',
+  },
 })
 
 createApp(RouterView).use(router).mount('#app')
