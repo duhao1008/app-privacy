@@ -4,7 +4,7 @@ export const screenCheckerPolicies: Record<string, Policy> = {
   zh: {
     lang: 'zh-Hans',
     title: '屏幕检测器隐私政策',
-    scope: '本政策适用于屏幕检测器 1.1（构建版本 2），于 2026 年 12 月 4 日更新。',
+    scope: '本政策适用于屏幕检测器 1.1（构建版本 2）和 2.0（构建版本 3），于 2026 年 12 月 4 日更新。',
     navigationLabel: '隐私政策语言',
     languageNames: { zh: '简体中文', en: 'English' },
     websiteLabel: '公司网站',
@@ -19,7 +19,7 @@ export const screenCheckerPolicies: Record<string, Policy> = {
       {
         heading: '打开反馈页面',
         paragraphs: [
-          '打开「设置」中的「反馈」页面时，应用会连接 api-dh.hao-tools.com 上的反馈服务，加载已有反馈、处理状态和回复。下拉刷新、加载更多或成功提交后刷新时，也会向服务发出列表请求。',
+          '打开「设置」中的「反馈」页面时，应用会连接反馈服务，加载已有反馈、处理状态和回复。1.1 使用 api-dh.hao-tools.com，2.0 使用 api.yxcit.cn。下拉刷新、加载更多或成功提交后刷新时，也会向服务发出列表请求。',
           '第一次使用反馈功能时，应用会生成随机安装标识（UUID）并保存在本机。列表请求发送该标识、应用的 App Store 编号及分页参数，用于查找与本次安装对应的反馈和回复。App Store 编号用于标识应用。',
         ],
       },
@@ -40,7 +40,7 @@ export const screenCheckerPolicies: Record<string, Policy> = {
   en: {
     lang: 'en',
     title: 'Screen Checker2 Privacy Policy',
-    scope: 'This policy applies to Screen Checker2 version 1.1 (build 2). It was updated on December 4, 2026.',
+    scope: 'This policy applies to Screen Checker2 versions 1.1 (build 2) and 2.0 (build 3). It was updated on December 4, 2026.',
     navigationLabel: 'Privacy policy language',
     languageNames: { zh: '简体中文', en: 'English' },
     websiteLabel: 'Company website',
@@ -55,7 +55,7 @@ export const screenCheckerPolicies: Record<string, Policy> = {
       {
         heading: 'Opening the Feedback page',
         paragraphs: [
-          'When you open Feedback in Settings, the app connects to the feedback service at api-dh.hao-tools.com to load previous submissions, their status, and replies. The app also requests the list when you pull to refresh, load more entries, or refresh the list after a successful submission.',
+          'When you open Feedback in Settings, the app connects to the feedback service to load previous submissions, their status, and replies. Version 1.1 uses api-dh.hao-tools.com, and version 2.0 uses api.yxcit.cn. The app also requests the list when you pull to refresh, load more entries, or refresh the list after a successful submission.',
           'When you first use Feedback, the app generates a random installation identifier (UUID) and stores it on your device. To retrieve feedback and replies for that installation, the list request sends the UUID, the app’s App Store ID, and pagination parameters. The App Store ID identifies the app.',
         ],
       },
