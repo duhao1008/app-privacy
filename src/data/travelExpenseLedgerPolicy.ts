@@ -4,7 +4,7 @@ export const travelExpenseLedgerPolicies: Record<string, Policy> = {
   zh: {
     lang: 'zh-Hans',
     title: '差旅报销台账助手2026 隐私政策',
-    scope: '本政策适用于差旅报销台账助手2026 iOS 应用（App Store 编号 6781989080）的 1.1（构建版本 2）和 2.0（构建版本 3）。更新于 2026 年 12 月 5 日。',
+    scope: '本政策适用于差旅报销台账助手2026 iOS 应用（App Store 编号 6781989080）的 1.1 和 2.0 版本。更新于 2026 年 12 月 5 日。',
     navigationLabel: '隐私政策语言',
     languageNames: { zh: '简体中文', en: 'English' },
     sections: [
@@ -43,7 +43,7 @@ export const travelExpenseLedgerPolicies: Record<string, Policy> = {
   en: {
     lang: 'en',
     title: 'Travel Expense Ledger 2026 Privacy Policy',
-    scope: 'This policy applies to versions 1.1 (build 2) and 2.0 (build 3) of the Travel Expense Ledger 2026 iOS app (App Store ID 6781989080). Updated December 5, 2026.',
+    scope: 'This policy applies to versions 1.1 and 2.0 of the Travel Expense Ledger 2026 iOS app (App Store ID 6781989080). Updated December 5, 2026.',
     navigationLabel: 'Privacy policy language',
     languageNames: { zh: '简体中文', en: 'English' },
     sections: [
