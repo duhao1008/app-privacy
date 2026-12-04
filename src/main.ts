@@ -8,6 +8,7 @@ import { compute24Policies } from './data/compute24Policy'
 import { containerLoadCalcPolicies } from './data/containerLoadCalcPolicy'
 import { containerLoadPlannerPolicies } from './data/containerLoadPlannerPolicy'
 import { danceFormationPlannerPolicies } from './data/danceFormationPlannerPolicy'
+import { ductFlowCalcPolicies } from './data/ductFlowCalcPolicy'
 import { palletStackCalcPolicies } from './data/palletStackCalcPolicy'
 import { riggingLoadCalcPolicies } from './data/riggingLoadCalcPolicy'
 import { screenCheckerPolicies } from './data/screenCheckerPolicy'
@@ -277,6 +278,27 @@ router.addRoute({
   props: {
     appSlug: 'taekwondoScorePad',
     policies: taekwondoScorePadPolicies,
+    contactEmail: defaultContactEmail,
+    simplifiedChineseLocalePattern: /^zh-(?:hans(?:-|$)|(?:cn|sg|my)$)/,
+  },
+})
+
+router.addRoute({
+  path: '/ductFlowCalc/:locale?',
+  alias: [
+    '/ductFlowCalc.html/:locale?',
+    '/ductFlowCalc.html/:locale?/index.html',
+    '/ductFlowCalc/:locale?/index.html',
+    '/app_privacy/ductFlowCalc.html/:locale?',
+    '/app_privacy/ductFlowCalc.html/:locale?/index.html',
+    '/app_privacy/ductFlowCalc/:locale?',
+    '/app_privacy/ductFlowCalc/:locale?/index.html',
+  ],
+  sensitive: true,
+  component: () => import('./HomePowerCostPolicy.vue'),
+  props: {
+    appSlug: 'ductFlowCalc',
+    policies: ductFlowCalcPolicies,
     contactEmail: defaultContactEmail,
     simplifiedChineseLocalePattern: /^zh-(?:hans(?:-|$)|(?:cn|sg|my)$)/,
   },
