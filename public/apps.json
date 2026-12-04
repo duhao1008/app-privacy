@@ -4822,16 +4822,16 @@
 			"slug":"officeSeatMapper"
 		},
 		{
-			"lastUpdated":"2026-06-17",
+			"lastUpdated":"2026-12-04",
 			"appName":{
 				"de":"Hebelast Check",
 				"ru":"Расчет строповки",
 				"ko":"인양 하중 점검",
 				"pt":"Verificação de Içamento",
 				"ja":"吊り荷重チェック",
-				"en":"Rigging Check",
+				"en":"Rigging Load Calculator2026",
 				"fr":"Contrôle Levage",
-				"zh":"吊装核算",
+				"zh":"吊装载荷计算助手2026",
 				"es":"Chequeo de Izaje"
 			},
 			"slug":"riggingLoadCalc"

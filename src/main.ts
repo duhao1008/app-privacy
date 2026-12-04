@@ -1,11 +1,13 @@
 import { createApp } from 'vue'
 import { createRouter, createWebHistory, RouterView } from 'vue-router'
 import App from './App.vue'
+import { defaultContactEmail } from './data/apps'
 import { compute24Policies } from './data/compute24Policy'
 import { containerLoadCalcPolicies } from './data/containerLoadCalcPolicy'
 import { containerLoadPlannerPolicies } from './data/containerLoadPlannerPolicy'
 import { danceFormationPlannerPolicies } from './data/danceFormationPlannerPolicy'
 import { palletStackCalcPolicies } from './data/palletStackCalcPolicy'
+import { riggingLoadCalcPolicies } from './data/riggingLoadCalcPolicy'
 import { tradeQuoteCalcPolicies } from './data/tradeQuoteCalcPolicy'
 import { wifiMgrToolPolicies } from './data/wifiMgrToolPolicy'
 import './styles.css'
@@ -146,6 +148,26 @@ router.addRoute({
     appSlug: 'containerLoadPlanner',
     policies: containerLoadPlannerPolicies,
     contactEmail: 'duhao1008@126.com',
+    simplifiedChineseLocalePattern: /^zh-(?:hans(?:-|$)|(?:cn|sg|my)$)/,
+  },
+})
+
+router.addRoute({
+  path: '/riggingLoadCalc/:locale?',
+  alias: [
+    '/riggingLoadCalc.html/:locale?',
+    '/riggingLoadCalc.html/:locale?/index.html',
+    '/riggingLoadCalc/:locale?/index.html',
+    '/app_privacy/riggingLoadCalc.html/:locale?',
+    '/app_privacy/riggingLoadCalc.html/:locale?/index.html',
+    '/app_privacy/riggingLoadCalc/:locale?',
+    '/app_privacy/riggingLoadCalc/:locale?/index.html',
+  ],
+  component: () => import('./HomePowerCostPolicy.vue'),
+  props: {
+    appSlug: 'riggingLoadCalc',
+    policies: riggingLoadCalcPolicies,
+    contactEmail: defaultContactEmail,
     simplifiedChineseLocalePattern: /^zh-(?:hans(?:-|$)|(?:cn|sg|my)$)/,
   },
 })
