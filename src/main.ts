@@ -10,6 +10,7 @@ import { containerLoadPlannerPolicies } from './data/containerLoadPlannerPolicy'
 import { danceFormationPlannerPolicies } from './data/danceFormationPlannerPolicy'
 import { ductFlowCalcPolicies } from './data/ductFlowCalcPolicy'
 import { palletStackCalcPolicies } from './data/palletStackCalcPolicy'
+import { pinyinToneClinicPolicies } from './data/pinyinToneClinicPolicy'
 import { riggingLoadCalcPolicies } from './data/riggingLoadCalcPolicy'
 import { screenCheckerPolicies } from './data/screenCheckerPolicy'
 import { tradeQuoteCalcPolicies } from './data/tradeQuoteCalcPolicy'
@@ -301,6 +302,27 @@ router.addRoute({
     policies: ductFlowCalcPolicies,
     contactEmail: defaultContactEmail,
     simplifiedChineseLocalePattern: /^zh-(?:hans(?:-|$)|(?:cn|sg|my)$)/,
+  },
+})
+
+router.addRoute({
+  path: '/pinyinToneClinic/:locale?',
+  alias: [
+    '/pinyinToneClinic.html/:locale?',
+    '/pinyinToneClinic.html/:locale?/index.html',
+    '/pinyinToneClinic/:locale?/index.html',
+    '/app_privacy/pinyinToneClinic.html/:locale?',
+    '/app_privacy/pinyinToneClinic.html/:locale?/index.html',
+    '/app_privacy/pinyinToneClinic/:locale?',
+    '/app_privacy/pinyinToneClinic/:locale?/index.html',
+  ],
+  sensitive: true,
+  component: () => import('./HomePowerCostPolicy.vue'),
+  props: {
+    appSlug: 'pinyinToneClinic',
+    policies: pinyinToneClinicPolicies,
+    contactEmail: defaultContactEmail,
+    simplifiedChineseLocalePattern: /^zh-(?:hans(?:-[a-z0-9]+)*|cn|sg|my)$/,
   },
 })
 
