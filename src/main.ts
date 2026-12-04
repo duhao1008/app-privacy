@@ -2,6 +2,7 @@ import { createApp } from 'vue'
 import { createRouter, createWebHistory, RouterView } from 'vue-router'
 import App from './App.vue'
 import { defaultContactEmail } from './data/apps'
+import { assetDepreciationLedgerPolicies } from './data/assetDepreciationLedgerPolicy'
 import { bendAllowanceCalcPolicies } from './data/bendAllowanceCalcPolicy'
 import { bikeTirePressureCalcPolicies } from './data/bikeTirePressureCalcPolicy'
 import { compute24Policies } from './data/compute24Policy'
@@ -339,6 +340,23 @@ router.addRoute({
   props: {
     appSlug: 'dailyWorkLogbook',
     policies: dailyWorkLogbookPolicies,
+    contactEmail: defaultContactEmail,
+    simplifiedChineseLocalePattern: /^zh-(?:hans(?:-[a-z0-9]+)*|cn|sg|my)$/,
+  },
+})
+
+router.addRoute({
+  path: '/assetDepreciationLedger/:locale?/:rest(.*)*',
+  alias: [
+    '/assetDepreciationLedger.html/:locale?/:rest(.*)*',
+    '/app_privacy/assetDepreciationLedger/:locale?/:rest(.*)*',
+    '/app_privacy/assetDepreciationLedger.html/:locale?/:rest(.*)*',
+  ],
+  sensitive: true,
+  component: () => import('./HomePowerCostPolicy.vue'),
+  props: {
+    appSlug: 'assetDepreciationLedger',
+    policies: assetDepreciationLedgerPolicies,
     contactEmail: defaultContactEmail,
     simplifiedChineseLocalePattern: /^zh-(?:hans(?:-[a-z0-9]+)*|cn|sg|my)$/,
   },
