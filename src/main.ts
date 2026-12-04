@@ -8,6 +8,7 @@ import { compute24Policies } from './data/compute24Policy'
 import { containerLoadCalcPolicies } from './data/containerLoadCalcPolicy'
 import { containerLoadPlannerPolicies } from './data/containerLoadPlannerPolicy'
 import { danceFormationPlannerPolicies } from './data/danceFormationPlannerPolicy'
+import { dailyWorkLogbookPolicies } from './data/dailyWorkLogbookPolicy'
 import { ductFlowCalcPolicies } from './data/ductFlowCalcPolicy'
 import { palletStackCalcPolicies } from './data/palletStackCalcPolicy'
 import { pinyinToneClinicPolicies } from './data/pinyinToneClinicPolicy'
@@ -321,6 +322,23 @@ router.addRoute({
   props: {
     appSlug: 'pinyinToneClinic',
     policies: pinyinToneClinicPolicies,
+    contactEmail: defaultContactEmail,
+    simplifiedChineseLocalePattern: /^zh-(?:hans(?:-[a-z0-9]+)*|cn|sg|my)$/,
+  },
+})
+
+router.addRoute({
+  path: '/dailyWorkLogbook/:locale?/:rest(.*)*',
+  alias: [
+    '/dailyWorkLogbook.html/:locale?/:rest(.*)*',
+    '/app_privacy/dailyWorkLogbook/:locale?/:rest(.*)*',
+    '/app_privacy/dailyWorkLogbook.html/:locale?/:rest(.*)*',
+  ],
+  sensitive: true,
+  component: () => import('./HomePowerCostPolicy.vue'),
+  props: {
+    appSlug: 'dailyWorkLogbook',
+    policies: dailyWorkLogbookPolicies,
     contactEmail: defaultContactEmail,
     simplifiedChineseLocalePattern: /^zh-(?:hans(?:-[a-z0-9]+)*|cn|sg|my)$/,
   },
