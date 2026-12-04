@@ -12,6 +12,7 @@ import { palletStackCalcPolicies } from './data/palletStackCalcPolicy'
 import { riggingLoadCalcPolicies } from './data/riggingLoadCalcPolicy'
 import { screenCheckerPolicies } from './data/screenCheckerPolicy'
 import { tradeQuoteCalcPolicies } from './data/tradeQuoteCalcPolicy'
+import { travelExpenseLedgerPolicies } from './data/travelExpenseLedgerPolicy'
 import { wifiMgrToolPolicies } from './data/wifiMgrToolPolicy'
 import './styles.css'
 
@@ -233,6 +234,27 @@ router.addRoute({
   props: {
     appSlug: 'bikeTirePressureCalc',
     policies: bikeTirePressureCalcPolicies,
+    contactEmail: defaultContactEmail,
+    simplifiedChineseLocalePattern: /^zh-(?:hans(?:-|$)|(?:cn|sg|my)$)/,
+  },
+})
+
+router.addRoute({
+  path: '/travelExpenseLedger/:locale?',
+  alias: [
+    '/travelExpenseLedger.html/:locale?',
+    '/travelExpenseLedger.html/:locale?/index.html',
+    '/travelExpenseLedger/:locale?/index.html',
+    '/app_privacy/travelExpenseLedger.html/:locale?',
+    '/app_privacy/travelExpenseLedger.html/:locale?/index.html',
+    '/app_privacy/travelExpenseLedger/:locale?',
+    '/app_privacy/travelExpenseLedger/:locale?/index.html',
+  ],
+  sensitive: true,
+  component: () => import('./HomePowerCostPolicy.vue'),
+  props: {
+    appSlug: 'travelExpenseLedger',
+    policies: travelExpenseLedgerPolicies,
     contactEmail: defaultContactEmail,
     simplifiedChineseLocalePattern: /^zh-(?:hans(?:-|$)|(?:cn|sg|my)$)/,
   },
