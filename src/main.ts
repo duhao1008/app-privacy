@@ -15,6 +15,7 @@ import { palletStackCalcPolicies } from './data/palletStackCalcPolicy'
 import { pinyinToneClinicPolicies } from './data/pinyinToneClinicPolicy'
 import { riggingLoadCalcPolicies } from './data/riggingLoadCalcPolicy'
 import { screenCheckerPolicies } from './data/screenCheckerPolicy'
+import { siteDailyLogPolicies } from './data/siteDailyLogPolicy'
 import { tradeQuoteCalcPolicies } from './data/tradeQuoteCalcPolicy'
 import { taekwondoScorePadPolicies } from './data/taekwondoScorePadPolicy'
 import { travelExpenseLedgerPolicies } from './data/travelExpenseLedgerPolicy'
@@ -357,6 +358,23 @@ router.addRoute({
   props: {
     appSlug: 'assetDepreciationLedger',
     policies: assetDepreciationLedgerPolicies,
+    contactEmail: defaultContactEmail,
+    simplifiedChineseLocalePattern: /^zh-(?:hans(?:-[a-z0-9]+)*|cn|sg|my)$/,
+  },
+})
+
+router.addRoute({
+  path: '/siteDailyLog/:locale?/:rest(.*)*',
+  alias: [
+    '/siteDailyLog.html/:locale?/:rest(.*)*',
+    '/app_privacy/siteDailyLog/:locale?/:rest(.*)*',
+    '/app_privacy/siteDailyLog.html/:locale?/:rest(.*)*',
+  ],
+  sensitive: true,
+  component: () => import('./HomePowerCostPolicy.vue'),
+  props: {
+    appSlug: 'siteDailyLog',
+    policies: siteDailyLogPolicies,
     contactEmail: defaultContactEmail,
     simplifiedChineseLocalePattern: /^zh-(?:hans(?:-[a-z0-9]+)*|cn|sg|my)$/,
   },
