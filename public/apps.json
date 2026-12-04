@@ -1,6 +1,16 @@
 {
 	"apps":[
 		{
+			"lastUpdated":"2026-12-04",
+			"appName":{
+				"ko":"굽힘 여유",
+				"ja":"曲げ余裕",
+				"en":"Bend Allowance Calculator",
+				"zh":"折弯余量计算器"
+			},
+			"slug":"bendAllowanceCalc"
+		},
+		{
 			"lastUpdated":"2026-07-29",
 			"appName":{
 				"de":"Bike-Fit-Notizbuch",

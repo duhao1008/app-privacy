@@ -2,6 +2,7 @@ import { createApp } from 'vue'
 import { createRouter, createWebHistory, RouterView } from 'vue-router'
 import App from './App.vue'
 import { defaultContactEmail } from './data/apps'
+import { bendAllowanceCalcPolicies } from './data/bendAllowanceCalcPolicy'
 import { compute24Policies } from './data/compute24Policy'
 import { containerLoadCalcPolicies } from './data/containerLoadCalcPolicy'
 import { containerLoadPlannerPolicies } from './data/containerLoadPlannerPolicy'
@@ -189,6 +190,27 @@ router.addRoute({
   props: {
     appSlug: 'screenChecker',
     policies: screenCheckerPolicies,
+    contactEmail: defaultContactEmail,
+    simplifiedChineseLocalePattern: /^zh-(?:hans(?:-|$)|(?:cn|sg|my)$)/,
+  },
+})
+
+router.addRoute({
+  path: '/bendAllowanceCalc/:locale?',
+  alias: [
+    '/bendAllowanceCalc.html/:locale?',
+    '/bendAllowanceCalc.html/:locale?/index.html',
+    '/bendAllowanceCalc/:locale?/index.html',
+    '/app_privacy/bendAllowanceCalc.html/:locale?',
+    '/app_privacy/bendAllowanceCalc.html/:locale?/index.html',
+    '/app_privacy/bendAllowanceCalc/:locale?',
+    '/app_privacy/bendAllowanceCalc/:locale?/index.html',
+  ],
+  sensitive: true,
+  component: () => import('./HomePowerCostPolicy.vue'),
+  props: {
+    appSlug: 'bendAllowanceCalc',
+    policies: bendAllowanceCalcPolicies,
     contactEmail: defaultContactEmail,
     simplifiedChineseLocalePattern: /^zh-(?:hans(?:-|$)|(?:cn|sg|my)$)/,
   },
