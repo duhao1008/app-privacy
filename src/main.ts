@@ -8,6 +8,7 @@ import { containerLoadPlannerPolicies } from './data/containerLoadPlannerPolicy'
 import { danceFormationPlannerPolicies } from './data/danceFormationPlannerPolicy'
 import { palletStackCalcPolicies } from './data/palletStackCalcPolicy'
 import { riggingLoadCalcPolicies } from './data/riggingLoadCalcPolicy'
+import { screenCheckerPolicies } from './data/screenCheckerPolicy'
 import { tradeQuoteCalcPolicies } from './data/tradeQuoteCalcPolicy'
 import { wifiMgrToolPolicies } from './data/wifiMgrToolPolicy'
 import './styles.css'
@@ -167,6 +168,27 @@ router.addRoute({
   props: {
     appSlug: 'riggingLoadCalc',
     policies: riggingLoadCalcPolicies,
+    contactEmail: defaultContactEmail,
+    simplifiedChineseLocalePattern: /^zh-(?:hans(?:-|$)|(?:cn|sg|my)$)/,
+  },
+})
+
+router.addRoute({
+  path: '/screenChecker/:locale?',
+  alias: [
+    '/screenChecker.html/:locale?',
+    '/screenChecker.html/:locale?/index.html',
+    '/screenChecker/:locale?/index.html',
+    '/app_privacy/screenChecker.html/:locale?',
+    '/app_privacy/screenChecker.html/:locale?/index.html',
+    '/app_privacy/screenChecker/:locale?',
+    '/app_privacy/screenChecker/:locale?/index.html',
+  ],
+  sensitive: true,
+  component: () => import('./HomePowerCostPolicy.vue'),
+  props: {
+    appSlug: 'screenChecker',
+    policies: screenCheckerPolicies,
     contactEmail: defaultContactEmail,
     simplifiedChineseLocalePattern: /^zh-(?:hans(?:-|$)|(?:cn|sg|my)$)/,
   },
