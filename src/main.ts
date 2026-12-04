@@ -12,6 +12,7 @@ import { palletStackCalcPolicies } from './data/palletStackCalcPolicy'
 import { riggingLoadCalcPolicies } from './data/riggingLoadCalcPolicy'
 import { screenCheckerPolicies } from './data/screenCheckerPolicy'
 import { tradeQuoteCalcPolicies } from './data/tradeQuoteCalcPolicy'
+import { taekwondoScorePadPolicies } from './data/taekwondoScorePadPolicy'
 import { travelExpenseLedgerPolicies } from './data/travelExpenseLedgerPolicy'
 import { wifiMgrToolPolicies } from './data/wifiMgrToolPolicy'
 import './styles.css'
@@ -255,6 +256,27 @@ router.addRoute({
   props: {
     appSlug: 'travelExpenseLedger',
     policies: travelExpenseLedgerPolicies,
+    contactEmail: defaultContactEmail,
+    simplifiedChineseLocalePattern: /^zh-(?:hans(?:-|$)|(?:cn|sg|my)$)/,
+  },
+})
+
+router.addRoute({
+  path: '/taekwondoScorePad/:locale?',
+  alias: [
+    '/taekwondoScorePad.html/:locale?',
+    '/taekwondoScorePad.html/:locale?/index.html',
+    '/taekwondoScorePad/:locale?/index.html',
+    '/app_privacy/taekwondoScorePad.html/:locale?',
+    '/app_privacy/taekwondoScorePad.html/:locale?/index.html',
+    '/app_privacy/taekwondoScorePad/:locale?',
+    '/app_privacy/taekwondoScorePad/:locale?/index.html',
+  ],
+  sensitive: true,
+  component: () => import('./HomePowerCostPolicy.vue'),
+  props: {
+    appSlug: 'taekwondoScorePad',
+    policies: taekwondoScorePadPolicies,
     contactEmail: defaultContactEmail,
     simplifiedChineseLocalePattern: /^zh-(?:hans(?:-|$)|(?:cn|sg|my)$)/,
   },
