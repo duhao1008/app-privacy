@@ -3,6 +3,7 @@ import { createRouter, createWebHistory, RouterView } from 'vue-router'
 import App from './App.vue'
 import { defaultContactEmail } from './data/apps'
 import { bendAllowanceCalcPolicies } from './data/bendAllowanceCalcPolicy'
+import { bikeTirePressureCalcPolicies } from './data/bikeTirePressureCalcPolicy'
 import { compute24Policies } from './data/compute24Policy'
 import { containerLoadCalcPolicies } from './data/containerLoadCalcPolicy'
 import { containerLoadPlannerPolicies } from './data/containerLoadPlannerPolicy'
@@ -211,6 +212,27 @@ router.addRoute({
   props: {
     appSlug: 'bendAllowanceCalc',
     policies: bendAllowanceCalcPolicies,
+    contactEmail: defaultContactEmail,
+    simplifiedChineseLocalePattern: /^zh-(?:hans(?:-|$)|(?:cn|sg|my)$)/,
+  },
+})
+
+router.addRoute({
+  path: '/bikeTirePressureCalc/:locale?',
+  alias: [
+    '/bikeTirePressureCalc.html/:locale?',
+    '/bikeTirePressureCalc.html/:locale?/index.html',
+    '/bikeTirePressureCalc/:locale?/index.html',
+    '/app_privacy/bikeTirePressureCalc.html/:locale?',
+    '/app_privacy/bikeTirePressureCalc.html/:locale?/index.html',
+    '/app_privacy/bikeTirePressureCalc/:locale?',
+    '/app_privacy/bikeTirePressureCalc/:locale?/index.html',
+  ],
+  sensitive: true,
+  component: () => import('./HomePowerCostPolicy.vue'),
+  props: {
+    appSlug: 'bikeTirePressureCalc',
+    policies: bikeTirePressureCalcPolicies,
     contactEmail: defaultContactEmail,
     simplifiedChineseLocalePattern: /^zh-(?:hans(?:-|$)|(?:cn|sg|my)$)/,
   },

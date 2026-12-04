@@ -4,7 +4,7 @@ export type Policy = {
   scope: string
   navigationLabel: string
   languageNames: Record<string, string>
-  websiteLabel: string
+  websiteLabel?: string
   sections: { heading: string; paragraphs: string[] }[]
 }
 
