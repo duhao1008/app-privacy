@@ -51,7 +51,7 @@ onBeforeUnmount(() => { document.documentElement.lang = originalLang })
         <h2>{{ section.heading }}</h2>
         <p v-for="paragraph in section.paragraphs" :key="paragraph">{{ paragraph }}</p>
       </template>
-      <p><a :href="`mailto:${props.contactEmail}`">{{ props.contactEmail }}</a><template v-if="policy.websiteLabel"> · <a href="https://yxcit.cn">{{ policy.websiteLabel }}</a></template></p>
+      <p v-if="props.contactEmail || policy.websiteLabel"><a v-if="props.contactEmail" :href="`mailto:${props.contactEmail}`">{{ props.contactEmail }}</a><template v-if="policy.websiteLabel">{{ props.contactEmail ? ' · ' : '' }}<a href="https://yxcit.cn">{{ policy.websiteLabel }}</a></template></p>
     </article>
   </main>
 </template>
